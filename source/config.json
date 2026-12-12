@@ -22,7 +22,20 @@
     "principal_title": "Founder & Principal",
     "lat": 47.6727,
     "lon": -117.0945,
-    "tz": "America/Los_Angeles"
+    "tz": "America/Los_Angeles",
+    "areas": [
+      "Liberty Lake",
+      "Spokane Valley",
+      "Spokane",
+      "Cheney",
+      "Airway Heights",
+      "Coeur d'Alene",
+      "Post Falls",
+      "Hayden",
+      "Rathdrum",
+      "Sandpoint"
+    ],
+    "areas_note": "Dec 12 2026: towns named on the service pages and home page for local search. All are inside the areaServed already in the structured data (Spokane County, Eastern Washington, Kootenai County, North Idaho)."
   },
   "principal_record": {
     "_note": "Public record plus Brian's own edits (Nov 1 2026, sent through Anthony): boards, healthcare security role, education and credentials below are Brian's words. School-district role is now past tense at his request.",
@@ -118,7 +131,9 @@
         "Camera, alarm and access-control coverage",
         "Ranked findings with practical fixes"
       ],
-      "price": "ask us"
+      "price": "ask us",
+      "seo_title": "Security Assessments, Spokane & Liberty Lake | Shield Point",
+      "audience": "Schools and districts, churches, offices, retail, clinics and public buildings across Spokane County and North Idaho. If people gather there, the building can be walked and the gaps ranked."
     },
     {
       "slug": "emergency-planning",
@@ -135,7 +150,9 @@
         "Tabletop exercises and walk-through drills",
         "Coordination with local police, fire and dispatch"
       ],
-      "price": "ask us"
+      "price": "ask us",
+      "seo_title": "Emergency Operations Planning, Spokane | Shield Point",
+      "audience": "Schools, churches, non-profits, businesses, clinics and public agencies that need a plan their own people can run, and a way to practice it."
     },
     {
       "slug": "training",
@@ -154,7 +171,9 @@
         "Leadership and crisis-decision training",
         "Firearms training, beginner to advanced shooters"
       ],
-      "price": "ask us"
+      "price": "ask us",
+      "seo_title": "Safety & Firearms Training, Spokane & CdA | Shield Point",
+      "audience": "Teachers, ushers and greeters, front-desk staff, managers, boards and volunteers. Firearms training is for individual shooters at every level, from the first-time beginner to the advanced shooter."
     },
     {
       "slug": "executive-protection",
@@ -169,7 +188,9 @@
         "Armed executive protection",
         "Unarmed executive protection"
       ],
-      "price": "ask us"
+      "price": "ask us",
+      "seo_title": "Executive Protection, Spokane & Coeur d'Alene | Shield Point",
+      "audience": "Executives, public figures and anyone who needs protection at work, at an event or on the road. Tell us who, where and when."
     },
     {
       "slug": "agency-consulting",
@@ -178,7 +199,7 @@
       "short": "Twenty years running a department, offered to yours.",
       "body": [
         "Policy review, leadership development, program design, community-policing strategy, emergency-communications planning and the hundred practical questions of running a small agency well.",
-        "Chief Asmus built the Liberty Lake Police Department from its founding and chairs the Spokane Regional Emergency Communications Board. If you are standing up a program, reviewing one, or preparing for an assessment, that experience is available to you."
+        "Chief Asmus built the Liberty Lake Police Department from its founding and served as chair of the Spokane Regional Emergency Communications Board. If you are standing up a program, reviewing one, or preparing for an assessment, that experience is available to you."
       ],
       "points": [
         "Policy and procedure review",
@@ -187,7 +208,9 @@
         "Emergency-communications and dispatch planning",
         "Preparation for accreditation and outside review"
       ],
-      "price": "ask us"
+      "price": "ask us",
+      "seo_title": "Police & Public-Agency Consulting | Shield Point",
+      "audience": "Police departments, sheriff's offices, emergency-communications and dispatch centers, and the cities and districts that run them."
     }
   ],
   "sectors": [

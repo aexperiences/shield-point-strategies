@@ -45,5 +45,12 @@
     }
    ]
   }
+ ],
+ "redirects": [
+  {
+   "source": "/directory/city-of-spokane-valley-wa/",
+   "destination": "/directory/spokane-valley-wa/",
+   "permanent": true
+  }
  ]
 }
