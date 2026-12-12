@@ -31,3 +31,6 @@ Build (from the repo root): `python3 source/build.py --out . --base https://<dom
 - Home: Where we work section with links to the town pages.
 - Directory: towns with 3 listings or fewer are `noindex,follow` and out of the sitemap (they stay linked for people). The one-row "City Of Spokane Valley" page was folded into Spokane Valley; the old address redirects (vercel.json). The directory builder rebuilds from `directory/data.json` when the aehub scrape file is not on the machine, and keeps `dir.css` and `dir.js`.
 - `favicon.ico` at the root (made from `assets/icon-192.png`).
+
+### Walkthrough 3D library (Dec 12 2026)
+three.js 0.160.0 is hosted on the site at `walkthrough/vendor/three/` (MIT, licence file beside it). The site's security header only lets scripts load from this site and www.aexperiences.com, so the old jsdelivr link was blocked and the 3D building never drew. Do not point it back at a CDN.

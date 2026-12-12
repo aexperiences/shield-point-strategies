@@ -55,6 +55,6 @@
 {% endblock %}
 {% block scripts %}
 <script type="application/json" id="wt-data">{{ {'buildings': wt.buildings, 'layers': layers}|tojson }}</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/walkthrough/vendor/three/three.module.js","three/addons/":"/walkthrough/vendor/three/addons/"}}</script>
 <script type="module" src="{{ croot }}walkthrough.js"></script>
 {% endblock %}
