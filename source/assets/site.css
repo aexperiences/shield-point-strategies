@@ -197,3 +197,8 @@ footer .credit img{width:26px}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 @view-transition{navigation:auto}
+/* Dec 12 2026: service pages gained H2 sections (search engines read the outline); they keep the size the old H3 had */
+.prose h2{font-size:clamp(24px,4.5vw,34px);margin:1.4em 0 .4em}
+.prose .svc-steps{margin:12px 0 18px;padding-left:1.4em;color:var(--grey);font-size:17px}.prose .svc-steps li{border:0;padding:6px 0 6px 4px}.prose .svc-steps li::before{display:none}.prose .svc-steps b{color:#fff}
+.prose .faq{margin:6px 0 22px}.prose .faq summary{font-size:19px}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.areas a,.areas span{border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:#fff;font:600 15px var(--font-b,inherit);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}

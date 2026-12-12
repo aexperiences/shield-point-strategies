@@ -1,14 +1,23 @@
 {% extends "base.html" %}
-{% block title %}{% if s.name|length > 38 %}{{ s.name }} · Shield Point{% else %}{{ s.name }} — {{ b.name }}{% endif %}{% endblock %}
-{% block desc %}{{ s.short }}{% endblock %}
+{% block title %}{% if s.seo_title %}{{ s.seo_title }}{% elif s.name|length > 38 %}{{ s.name }} · Shield Point{% else %}{{ s.name }} — {{ b.name }}{% endif %}{% endblock %}
+{% block desc %}{{ s.short }} Liberty Lake, Spokane and North Idaho.{% endblock %}
 {% block main %}
 <div class="phead"><div class="wrap"><div class="kicker">{{ s.word }}</div><h1>{{ s.name }}</h1><p class="lede">{{ s.short }}</p></div></div>
 <section><div class="wrap two">
   <div class="prose rv">{% for para in s.body %}<p>{{ para }}</p>{% endfor %}
-    <h3>What it covers</h3><ul>{% for pt in s.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+    <h2>What it covers</h2><ul>{% for pt in s.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+    {% if s.audience %}<h2>Who it is for</h2><p>{{ s.audience }}</p>{% endif %}
+    {% if s.slug in ('security-assessments', 'emergency-planning') %}<h2>How it works</h2>
+    <ol class="svc-steps">{% for st in p.steps %}<li><b>{{ st.name }}.</b> {{ st.text }}</li>{% endfor %}</ol>{% else %}<h2>How to start</h2>
+    <p>It starts with a thirty-minute conversation, at no charge: what you need, who is involved, where and when. After that you get a clear quote before any work starts.</p>{% endif %}
+    <h2>Where we work</h2>
+    <p>Shield Point is based in {{ b.town }}, {{ b.state }}, and led by {{ b.principal }}, a police chief of twenty years. We work across the Inland Northwest: {{ b.areas[:-1]|join(', ') }} and {{ b.areas[-1] }}, and the rest of Spokane and Kootenai counties. For work farther out, ask.</p>
+    <h2>Questions</h2>
+    <div class="faq">{% for f in faqs if f.q.startswith('What does') or f.q.startswith('How far') %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
     <div class="price">Cost <b>{{ s.price }}</b></div>
   </div>
   <aside class="side rv"><h4>Start here</h4><p>Thirty minutes on the phone, no charge. Tell us what you are responsible for and what worries you.</p><a class="btn red" href="{{ root }}contact/" style="width:100%">Book a conversation</a><p style="margin-top:14px"><a href="tel:{{ b.phone_raw }}">{{ b.phone }}</a> · <a href="mailto:{{ b.email }}">email</a></p>
     <h4 style="margin-top:22px">Other services</h4>{% for o in services if o.slug != s.slug %}<p><a href="{{ root }}services/{{ o.slug }}/">{{ o.name }} →</a></p>{% endfor %}</aside>
 </div></section>
+<script type="application/ld+json">{{ svc_ld|safe }}</script>
 {% endblock %}

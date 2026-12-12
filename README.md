@@ -24,3 +24,10 @@ Build (from the repo root): `python3 source/build.py --out . --base https://<dom
 
 ## Growth Engine town pages (Nov 6 2026)
 `/safety/<town>/` pages are made by the hub's Shield Point Growth Engine (aehub `machines/growth-engine-shieldpoint/`), staged for Anthony's yes and written here by its `publish.mjs` only after it. **After any `source/build.py` run, re-add the `/safety/` URLs to `sitemap.xml` too.**
+
+## Search fixes (Dec 12 2026)
+- **Build order now:** `python3 source/build.py --out . --base https://shieldpoint.training/` → `python3 source/directory/build.py` → `source/build.py` again. The second run writes the whole `sitemap.xml` (core pages, concept pages, directory towns that are indexable, any `/safety/` pages) with last-changed dates, so nothing is re-added by hand any more.
+- Service pages: local titles (`seo_title` in config), a Who it is for section, How it works or How to start, Where we work (towns from `business.areas`), two questions, and per-page Service + breadcrumb + FAQ structured data.
+- Home: Where we work section with links to the town pages.
+- Directory: towns with 3 listings or fewer are `noindex,follow` and out of the sitemap (they stay linked for people). The one-row "City Of Spokane Valley" page was folded into Spokane Valley; the old address redirects (vercel.json). The directory builder rebuilds from `directory/data.json` when the aehub scrape file is not on the machine, and keeps `dir.css` and `dir.js`.
+- `favicon.ico` at the root (made from `assets/icon-192.png`).

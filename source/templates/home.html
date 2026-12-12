@@ -72,6 +72,15 @@
   </div>
 </section>
 
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">Where we work</div>
+    <h2>Liberty Lake, Spokane <em>and North Idaho.</em></h2>
+    <p class="lede">Security assessments, emergency planning, training and executive protection across Spokane County and Kootenai County, from our base in {{ b.town }}. For work farther out, ask.</p>
+    <div class="areas rv">{% for a in area_links %}<a href="{{ root }}{{ a.href }}">{{ a.name }}</a>{% endfor %}</div>
+  </div>
+</section>
+
 <section class="cta">
   <div class="wrap">
     <h2>Find out where you stand.</h2>

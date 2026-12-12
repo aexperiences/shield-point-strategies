@@ -3,8 +3,11 @@ from collections import defaultdict, Counter
 SITE='/home/claude/shield-point-strategies'
 SRC='/home/claude/aehub/machines/vertical-scraper/runs/shieldpoint-ewa-nid-nov02.json'
 OUT=SITE+'/directory'
-lines=open(SITE+'/readiness/index.html').read().split('\n')
-HEAD='\n'.join(lines[:45]); FOOT='\n'.join(lines[62:])
+_r=open(SITE+'/readiness/index.html').read()
+# Dec 12 2026: cut at the <main> tags, not at fixed line numbers, so a change to the base template cannot shift the cut.
+HEAD=_r[:_r.index('<main id="main">')].rstrip('\n'); FOOT=_r[_r.index('</main>')+len('</main>\n'):]
+THIN=3   # Dec 12 2026: a town page with this many listings or fewer is kept for people (noindex,follow) and left out of Google and the sitemap
+CITY_FIX={'City Of Spokane Valley':'Spokane Valley'}   # Dec 12 2026: one scraped row made a duplicate Spokane Valley page
 E=html.escape
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 SECT={'Churches & places of worship':('churches','Churches & places of worship'),'Schools & districts':('schools','Schools & districts'),
@@ -20,23 +23,29 @@ def web(w):
     w=w.strip()
     if not w.startswith('http'): w='http://'+w
     return w
-raw=json.load(open(SRC)); seen=set(); rows=[]
+# Dec 12 2026: if the aehub scrape file is not on this machine, rebuild from the directory's own data.json (already cleaned).
+FROM_DATA=not os.path.exists(SRC)
+raw=[{'account':r['n'],'address':r['a'],'city':r['c'],'state':r['t'],'zip':r['z'],'phone':r['p'],'website':r['w'],'_s':r['s']} for r in json.load(open(OUT+'/data.json'))['rows']] if FROM_DATA else json.load(open(SRC))
+seen=set(); rows=[]
 for r in raw:
     name=(r.get('account') or '').strip()
     if not name: continue
-    k=(name.lower(),(r.get('address') or '').lower())
+    k=(name.lower(),re.sub(r'[^a-z0-9]','',(r.get('address') or '').lower()))   # Dec 12 2026: '7915 E. Mission Ave.' and '7915 E Mission Ave' are one place
     if k in seen: continue
     seen.add(k)
-    city=fixcity(r.get('city')); st=r.get('state')
-    sec=SECT.get(r.get('sector'),('businesses','Businesses & offices'))
+    city=(r.get('city') or '').strip() if FROM_DATA else fixcity(r.get('city')); city=CITY_FIX.get(city,city); st=r.get('state')
+    sec=(r['_s'],) if FROM_DATA else SECT.get(r.get('sector'),('businesses','Businesses & offices'))
     rows.append({'id':hashlib.md5((name+'|'+(r.get('address') or '')).encode()).hexdigest()[:8],'n':name,'s':sec[0],'a':r.get('address') or '','c':city,'t':st,'z':r.get('zip') or '','p':phone(r.get('phone')),'w':web(r.get('website'))})
 rows.sort(key=lambda x:(x['t'],x['c'],x['n'].lower()))
-if os.path.exists(OUT): shutil.rmtree(OUT)
-os.makedirs(OUT)
+# Dec 12 2026: clear only the town folders; dir.css and dir.js stay put.
+os.makedirs(OUT,exist_ok=True)
+for d in os.listdir(OUT):
+    if os.path.isdir(OUT+'/'+d): shutil.rmtree(OUT+'/'+d)
 json.dump({'built':'2026-11-03','sectors':{v[0]:v[1] for v in SECT.values()},'rows':rows},open(OUT+'/data.json','w'),separators=(',',':'))
-def page(depth,title,desc,canon,body):
+def page(depth,title,desc,canon,body,noindex=False):
     pre='../'*depth
     h=HEAD.replace('../',pre)
+    if noindex: h=h.replace('<link rel="canonical"','<meta name="robots" content="noindex,follow">\n<link rel="canonical"',1)
     h=re.sub(r'<title>.*?</title>','<title>'+E(title)+'</title>',h)
     h=re.sub(r'(<meta name="description" content=")[^"]*','\\g<1>'+E(desc),h)
     h=re.sub(r'(<link rel="canonical" href=")[^"]*','\\g<1>'+canon,h)
@@ -70,12 +79,12 @@ for (st,c) in cities:
     g=defaultdict(list)
     for r in lst: g[r['s']].append(r)
     body=('<section class="d-hero"><div class="wrap"><a class="d-back" href="../">&larr; All towns</a><div class="eyebrow">Safe Places directory</div><h1>'+E(c)+', '+STN[st]+'</h1>'
-      '<p class="lede">'+str(len(lst))+' schools, churches, clinics, non-profits and other organizations in '+E(c)+' that keep people safe every day.</p></div></section>'
+      '<p class="lede">'+(('One school, church, clinic, non-profit or other organization in '+E(c)+' that helps keep people safe every day.') if len(lst)==1 else (str(len(lst))+' schools, churches, clinics, non-profits and other organizations in '+E(c)+' that keep people safe every day.'))+'</p></div></section>'
       '<section class="d-body"><div class="wrap">'+CTA(pre)+
       ''.join('<h2 class="d-h">'+E(secn[s])+' <small>'+str(len(g[s]))+'</small></h2><ul class="d-list">'+''.join(card(r,pre) for r in g[s])+'</ul>' for s in sorted(g,key=lambda s:-len(g[s])))+
       '<p class="d-src">Listings are gathered from public business listings and may be out of date. <a href="'+pre+'contact/?topic=directory">Add, correct or remove a listing</a>.</p></div></section>')
     os.makedirs(OUT+'/'+cs,exist_ok=True)
-    open(OUT+'/'+cs+'/index.html','w').write(page(2,f'{c}, {st} — Safe Places directory · Shield Point',f'{len(lst)} schools, churches, clinics and organizations in {c}, {STN[st]}.', f'https://shieldpoint.training/directory/{cs}/',body))
+    open(OUT+'/'+cs+'/index.html','w').write(page(2,f'{c}, {st} — Safe Places directory · Shield Point',(f'One local organization listed in {c}, {STN[st]}.' if len(lst)==1 else f'{len(lst)} schools, churches, clinics and organizations in {c}, {STN[st]}.'), f'https://shieldpoint.training/directory/{cs}/',body,noindex=len(lst)<=THIN))
     cityidx.append((st,c,cs,len(lst)))
 # index
 pre='../'
