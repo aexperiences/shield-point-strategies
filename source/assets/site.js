@@ -58,6 +58,13 @@
   function alertBox(f,m){let a=$('.ferr',f);if(!a){a=document.createElement('p');a.className='ferr';a.setAttribute('role','alert');a.style.cssText='color:#ff6b6b;font-weight:600;margin:8px 0 0';f.insertBefore(a,$('button[type=submit]',f));}a.textContent=m;}
   /* contact form (Nov 2 2026) — goes straight to Brian's Leads in his office. If that cannot be reached, it falls back to
      composing the message in the visitor's own mail or text app, so an inquiry is never lost. */
+  /* prefill from directory links (Dec 12 2026): ?topic=directory|badge&org=Name */
+  {const cf=$('#cform'); if(cf){const q=new URLSearchParams(location.search); const topic=q.get('topic'), org=(q.get('org')||'').slice(0,120);
+    const el=n=>cf.elements.namedItem(n);
+    if(org&&el('org')&&!el('org').value) el('org').value=org;
+    const starts={directory: org?`I'm with ${org}. I saw our listing in the Safe Places directory and want to `:'I want to add, correct or remove a listing in the Safe Places directory: ',
+                  badge:'I want to ask about the Safety Trained badge for our organization.'};
+    if(starts[topic]&&el('msg')&&!el('msg').value) el('msg').value=starts[topic];}}
   const form=$('#cform'); if(form){form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form);
     {const old=$('.ferr',form); if(old) old.remove();}
     if(!f.get('email')&&!f.get('phone')){alertBox(form,'Add an email or a phone number so Brian can reach you.');return;}

@@ -1,3 +1,4 @@
+import urllib.parse
 import json, re, html, os, shutil, hashlib
 from collections import defaultdict, Counter
 SITE='/home/claude/shield-point-strategies'
@@ -64,7 +65,7 @@ def card(r,pre):
     if r['p']: links.append('<a href="tel:'+re.sub(r'[^0-9+]','',r['p'])+'">'+E(r['p'])+'</a>')
     if r['w']: links.append('<a href="'+E(r['w'])+'" rel="nofollow noopener" target="_blank">Website</a>')
     return ('<li class="d-row" id="o-'+r['id']+'"><div class="d-n">'+E(r['n'])+'</div><div class="d-m">'+''.join(bits)+'</div><div class="d-l">'+' · '.join(links)+
-            ' <a class="d-claim" href="'+pre+'contact/?topic=directory&amp;org='+E(r['n'])+'">Is this you?</a></div></li>')
+            ' <a class="d-claim" href="'+pre+'contact/?topic=directory&amp;org='+E(urllib.parse.quote(r['n'],safe=''))+'">Is this you?</a></div></li>')
 CTA=lambda pre:('<aside class="d-cta"><div class="d-cta-t">Get your organization <b>Safety Trained</b></div><p>Organizations that complete Shield Point training get the Safety Trained badge on their listing and a featured spot at the top of their town\'s page. No organization has earned it yet; the first ones will lead every page they appear on.</p>'
  '<a class="btn red" href="'+pre+'contact/?topic=badge">Ask about the badge</a> <a class="btn" href="tel:+15099983732">Call (509) 998-3732</a></aside>')
 # city pages
