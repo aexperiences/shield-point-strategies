@@ -79,12 +79,12 @@ for (st,c) in cities:
     g=defaultdict(list)
     for r in lst: g[r['s']].append(r)
     body=('<section class="d-hero"><div class="wrap"><a class="d-back" href="../">&larr; All towns</a><div class="eyebrow">Safe Places directory</div><h1>'+E(c)+', '+STN[st]+'</h1>'
-      '<p class="lede">'+str(len(lst))+' schools, churches, clinics, non-profits and other organizations in '+E(c)+' that keep people safe every day.</p></div></section>'
+      '<p class="lede">'+(('One school, church, clinic, non-profit or other organization in '+E(c)+' that helps keep people safe every day.') if len(lst)==1 else (str(len(lst))+' schools, churches, clinics, non-profits and other organizations in '+E(c)+' that keep people safe every day.'))+'</p></div></section>'
       '<section class="d-body"><div class="wrap">'+CTA(pre)+
       ''.join('<h2 class="d-h">'+E(secn[s])+' <small>'+str(len(g[s]))+'</small></h2><ul class="d-list">'+''.join(card(r,pre) for r in g[s])+'</ul>' for s in sorted(g,key=lambda s:-len(g[s])))+
       '<p class="d-src">Listings are gathered from public business listings and may be out of date. <a href="'+pre+'contact/?topic=directory">Add, correct or remove a listing</a>.</p></div></section>')
     os.makedirs(OUT+'/'+cs,exist_ok=True)
-    open(OUT+'/'+cs+'/index.html','w').write(page(2,f'{c}, {st} — Safe Places directory · Shield Point',f'{len(lst)} schools, churches, clinics and organizations in {c}, {STN[st]}.', f'https://shieldpoint.training/directory/{cs}/',body,noindex=len(lst)<=THIN))
+    open(OUT+'/'+cs+'/index.html','w').write(page(2,f'{c}, {st} — Safe Places directory · Shield Point',(f'One local organization listed in {c}, {STN[st]}.' if len(lst)==1 else f'{len(lst)} schools, churches, clinics and organizations in {c}, {STN[st]}.'), f'https://shieldpoint.training/directory/{cs}/',body,noindex=len(lst)<=THIN))
     cityidx.append((st,c,cs,len(lst)))
 # index
 pre='../'
