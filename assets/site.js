@@ -59,6 +59,7 @@
   /* contact form (Nov 2 2026) — goes straight to Brian's Leads in his office. If that cannot be reached, it falls back to
      composing the message in the visitor's own mail or text app, so an inquiry is never lost. */
   const form=$('#cform'); if(form){form.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(form);
+    {const old=$('.ferr',form); if(old) old.remove();}
     if(!f.get('email')&&!f.get('phone')){alertBox(form,'Add an email or a phone number so Brian can reach you.');return;}
     const btn=$('button[type=submit]',form); if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='Sending…';}
     try{ const r=await fetch('https://aexperiences.studio/api/sp',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'inquiry',name:f.get('name'),email:f.get('email'),phone:f.get('phone'),org:f.get('org'),message:'I am responsible for: '+(f.get('kind')||'')+'\n\n'+(f.get('msg')||''),page:location.pathname,hp:f.get('website')})});
