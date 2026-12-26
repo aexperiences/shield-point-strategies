@@ -48,6 +48,17 @@
  ],
  "redirects": [
   {
+   "source": "/:path((?!\\.well-known/mta-sts\\.txt$).*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "mta-sts.shieldpoint.training"
+    }
+   ],
+   "destination": "https://shieldpoint.training/:path",
+   "permanent": true
+  },
+  {
    "source": "/directory/city-of-spokane-valley-wa/",
    "destination": "/directory/spokane-valley-wa/",
    "permanent": true
